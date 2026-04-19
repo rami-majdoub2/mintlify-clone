@@ -1,103 +1,87 @@
 import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
-	lucideAreaChart,
-	lucideBookOpen,
-	lucideChevronDown,
+	lucideCalendar,
 	lucideChevronRight,
-	lucideCog,
-	lucideFileEdit,
-	lucideFileText,
+	lucideChevronsUpDown,
 	lucideFolder,
-	lucideHome,
-	lucideInfo,
-	lucideLayers,
-	lucideMagnet,
-	lucideMessageCircleMore,
-	lucidePanelLeftClose,
-	lucidePanelLeftOpen,
+	lucideHouse,
+	lucideInbox,
+	lucideLogOut,
+	lucidePanelLeft,
+	lucideSearch,
 	lucideSettings,
-	lucideSparkle,
-	lucideUsers,
+	lucideUser,
 } from '@ng-icons/lucide';
+import { NgIcon, provideIcons, type IconName } from '@ng-icons/core';
+import { ZardAvatarComponent } from '@/ui/shared/components/avatar';
+import { ZardBreadcrumbImports } from '@/ui/shared/components/breadcrumb/breadcrumb.imports';
+import { ZardButtonComponent } from '@/ui/shared/components/button';
+import { ZardDividerComponent } from '@/ui/shared/components/divider';
+import { LayoutImports } from '@/ui/shared/components/layout/layout.imports';
+import { ZardMenuImports } from '@/ui/shared/components/menu/menu.imports';
+import { ZardSkeletonComponent } from '@/ui/shared/components/skeleton';
+import { ZardTooltipImports } from '@/ui/shared/components/tooltip';
 
-interface NavItem {
+interface MenuItem {
+	icon: IconName;
 	label: string;
-	icon: string;
-	link?: string;
-	children?: NavItem[];
-}
-
-interface NavSection {
-	title?: string;
-	items: NavItem[];
+	submenu?: { label: string }[];
 }
 
 @Component({
 	selector: 'app-sidebar',
-	imports: [RouterLink, NgIcon],
+	imports: [
+		LayoutImports,
+		ZardButtonComponent,
+		ZardBreadcrumbImports,
+		ZardMenuImports,
+		ZardSkeletonComponent,
+		ZardTooltipImports,
+		ZardDividerComponent,
+		ZardAvatarComponent,
+		NgIcon,
+	],
 	templateUrl: './sidebar.html',
 	styleUrl: './sidebar.css',
 	viewProviders: [
 		provideIcons({
-			lucideChevronDown,
-			lucideChevronRight,
-			lucideBookOpen,
-			lucideFileText,
-			lucideInfo,
-			lucideUsers,
-			lucideHome,
+			lucideHouse,
+			lucideInbox,
 			lucideFolder,
-			lucideLayers,
-			lucideCog,
+			lucideChevronRight,
+			lucideChevronsUpDown,
+			lucideUser,
 			lucideSettings,
-			lucideFileEdit,
-			lucideAreaChart,
-			lucideSparkle,
-			lucideMessageCircleMore,
-			lucideMagnet,
-			lucidePanelLeftClose,
-			lucidePanelLeftOpen,
+			lucideLogOut,
+			lucidePanelLeft,
+			lucideCalendar,
+			lucideSearch,
 		}),
 	],
 })
 export class Sidebar {
-	readonly sections: NavSection[] = [
-		{
-			items: [
-				{ label: 'Home', icon: 'lucideHome', link: '/' },
-				{ label: 'Editor', icon: 'lucideFileEdit', link: '/editor' },
-				{ label: 'Analytics', icon: 'lucideAreaChart', link: '/analytics' },
-				{ label: 'Settings', icon: 'lucideSettings', link: '/settings' },
-			],
-		},
-		{
-			title: 'Agents',
-			items: [
-				{ label: 'Agent', icon: 'lucideMessageCircleMore', link: '/agent' },
-				{ label: 'Assistant', icon: 'lucideSparkle', link: '/assistant' },
-				{ label: 'Workflows', icon: 'lucideLayers', link: '/workflow' },
-				{ label: 'MCP', icon: 'lucideMagnet', link: '/mcp' },
-			],
-		},
+	readonly sidebarCollapsed = signal(false);
+
+	mainMenuItems: MenuItem[] = [
+		{ icon: 'lucideHouse', label: 'Home' },
+		{ icon: 'lucideInbox', label: 'Inbox' },
 	];
 
-	readonly expandedItem = signal<string | null>(null);
-	readonly collapsed = signal(false);
+	workspaceMenuItems: MenuItem[] = [
+		{
+			icon: 'lucideFolder',
+			label: 'Projects',
+			submenu: [{ label: 'Design System' }, { label: 'Mobile App' }, { label: 'Website' }],
+		},
+		{ icon: 'lucideCalendar', label: 'Calendar' },
+		{ icon: 'lucideSearch', label: 'Search' },
+	];
 
-	toggleExpand(itemLabel: string): void {
-		this.expandedItem.update((current) => (current === itemLabel ? null : itemLabel));
+	toggleSidebar() {
+		this.sidebarCollapsed.update((collapsed) => !collapsed);
 	}
 
-	isExpanded(itemLabel: string): boolean {
-		return this.expandedItem() === itemLabel;
-	}
-
-	toggleCollapse(): void {
-		this.collapsed.update((v) => !v);
-		if (this.collapsed()) {
-			this.expandedItem.set(null);
-		}
+	onCollapsedChange(collapsed: boolean) {
+		this.sidebarCollapsed.set(collapsed);
 	}
 }
