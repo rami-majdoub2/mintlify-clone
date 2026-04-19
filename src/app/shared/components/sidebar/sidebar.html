@@ -1,0 +1,59 @@
+<aside class="sidebar" [class.collapsed]="collapsed()">
+	<nav class="sidebar-nav">
+		@for (section of sections; track section.title) {
+			<div class="nav-section">
+				@if (section.title) {
+					<span class="nav-label">{{ section.title }}</span>
+				}
+				@for (item of section.items; track item.label) {
+					@if (item.children) {
+						<div class="nav-item-group">
+							<button
+								type="button"
+								class="nav-item-toggle"
+								[class.expanded]="isExpanded(item.label)"
+								(click)="toggleExpand(item.label)"
+							>
+								<ng-icon [name]="item.icon" />
+								<span>{{ item.label }}</span>
+								<ng-icon
+									[name]="
+										isExpanded(item.label)
+											? 'lucideChevronDown'
+											: 'lucideChevronRight'
+									"
+									class="chevron"
+								/>
+							</button>
+							@if (isExpanded(item.label)) {
+								<div class="nav-children">
+									@for (child of item.children; track child.label) {
+										<a
+											[routerLink]="child.link"
+											class="menu-item nav-child-item"
+										>
+											<ng-icon [name]="child.icon" />
+											<span>{{ child.label }}</span>
+										</a>
+									}
+								</div>
+							}
+						</div>
+					} @else {
+						<a [routerLink]="item.link" class="menu-item nav-item">
+							<ng-icon [name]="item.icon" />
+							<span>{{ item.label }}</span>
+						</a>
+					}
+				}
+			</div>
+		}
+	</nav>
+
+	<div class="sidebar-footer">
+		<button type="button" class="menu-item collapse-btn" (click)="toggleCollapse()">
+			<ng-icon [name]="collapsed() ? 'lucidePanelLeftOpen' : 'lucidePanelLeftClose'" />
+			<span>Collapse</span>
+		</button>
+	</div>
+</aside>
