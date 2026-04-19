@@ -24,9 +24,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ]
+            "styles": ["src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -59,7 +57,8 @@
               "buildTarget": "mintlify-clone:build:production"
             },
             "development": {
-              "buildTarget": "mintlify-clone:build:development"
+              "buildTarget": "mintlify-clone:build:development",
+              "port": 4354
             }
           },
           "defaultConfiguration": "development"
