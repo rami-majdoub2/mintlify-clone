@@ -1,4 +1,4 @@
-<div class="flex items-center">
+<div class="flex items-center hidden">
 	<!-- <button type="button" z-button zType="ghost" zSize="sm" class="-ml-2" (click)="toggleSidebar()">
 		<ng-icon name="lucidePanelLeft" />
 	</button> -->
@@ -13,7 +13,98 @@
 	</z-breadcrumb>
 </div>
 
-<div class="space-y-4 py-4">
-	<z-skeleton class="h-80 w-full" />
-	<z-skeleton class="h-16 w-full" />
+<div class="space-y-16 py-4">
+	<div class="flex justify-between">
+		<span class="font-medium">Good morning, Rami</span>
+
+		<div class="relative">
+			<button
+				type="button"
+				z-button
+				zType="ghost"
+				z-menu
+				zTrigger="hover"
+				[zMenuTriggerFor]="productsMenu"
+			>
+				<ng-icon name="lucideCircle" />
+				Things to do
+				<ng-icon name="lucideChevronDown" />
+			</button>
+
+			<ng-template #productsMenu>
+				<div z-menu-content class="w-60">
+					<button type="button" z-menu-item>
+						<ng-icon name="lucideCircleDashed" class="me-2" />
+						Set up Git sync
+						<ng-icon name="lucideChevronRight" class="ms-auto" />
+					</button>
+					<button type="button" z-menu-item>
+						<ng-icon name="lucideCircleDashed" class="me-2" />
+						Make an update
+						<ng-icon name="lucideChevronRight" class="ms-auto" />
+					</button>
+					<button type="button" z-menu-item>
+						<ng-icon name="lucideCircleDashed" class="me-2" />
+						Add custom domain
+						<ng-icon name="lucideChevronRight" class="ms-auto" />
+					</button>
+					<button type="button" z-menu-item>
+						<ng-icon name="lucideCircleDashed" class="me-2" />
+						Create a workflow
+						<ng-icon name="lucideChevronRight" class="ms-auto" />
+					</button>
+				</div>
+			</ng-template>
+		</div>
+	</div>
+
+	<div class="flex flex-row gap-8">
+		<div class="w-1/2">
+			<z-skeleton class="h-60 w-full" />
+		</div>
+		<div class="flex flex-col gap-4">
+			<h3 class="font-medium">
+				Mint Starter Kit
+
+				<z-badge zShape="pill" class="bg-green-500 text-green-300 dark:bg-green-800">
+					<ng-icon name="lucideCircleDot" />
+					Live
+				</z-badge>
+			</h3>
+
+			<div>
+				<span class="dark:text-gray-500"> Initializing Project </span>
+				<span> 18 hours ago </span>
+			</div>
+
+			<div class="flex gap-2">
+				<button type="button" z-button zType="outline">
+					<ng-icon name="lucideFileEdit" />
+				</button>
+				<button type="button" z-button zType="outline">
+					<ng-icon name="lucideRefreshCcw" />
+				</button>
+				<button type="button" z-button zType="outline">
+					<ng-icon name="lucideGlobe" />
+					Visit site
+				</button>
+			</div>
+
+			<div class="flex flex-col items-start justify-center gap-2">
+				<span class="dark:text-gray-500"> Domain </span>
+				<button type="button" z-button zType="link" class="p-0">
+					azerty-abc2394e.mintlify.app
+				</button>
+				<button type="button" z-button zType="link" class="p-0">
+					<ng-icon name="lucideGlobe" />
+					Add custom domain
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="space-y-3">
+		<h3 class="font-medium">Activity</h3>
+		<z-skeleton class="h-60 w-full" />
+	</div>
 </div>
