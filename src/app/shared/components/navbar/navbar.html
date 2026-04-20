@@ -39,29 +39,36 @@
 					Your profile
 				</button>
 				<button type="button" z-menu-item>
-					<ng-icon name="lucideSettings" class="mr-2" />
+					<ng-icon name="lucideBadgeCheck" class="mr-2" />
 					Invite members
 				</button>
 				<button type="button" z-menu-item>
-					<ng-icon name="lucideUser" class="mr-2" />
+					<ng-icon name="lucideCreditCard" class="mr-2" />
 					Billing
 				</button>
 				<z-divider zSpacing="sm" />
-				<button type="button" z-menu-item>
-					<ng-icon name="lucideSettings" class="mr-2" />
-					Theme
-				</button>
+				@if (isDarkMode()) {
+					<button type="button" z-menu-item (click)="changeThemeToLight()">
+						<ng-icon name="lucideSun" class="mr-2" />
+						Light theme
+					</button>
+				} @else {
+					<button type="button" z-menu-item (click)="changeThemeToDark()">
+						<ng-icon name="lucideMoon" class="mr-2" />
+						Dark theme
+					</button>
+				}
 				<z-divider zSpacing="sm" />
 				<button type="button" z-menu-item>
-					<ng-icon name="lucideUser" class="mr-2" />
+					<ng-icon name="lucideBook" class="mr-2" />
 					Documentation
 				</button>
 				<button type="button" z-menu-item>
-					<ng-icon name="lucideSettings" class="mr-2" />
+					<ng-icon name="lucideHeadphones" class="mr-2" />
 					Contact support
 				</button>
 				<button type="button" z-menu-item>
-					<ng-icon name="lucideSettings" class="mr-2" />
+					<ng-icon name="lucideLogOut" class="mr-2" />
 					Log out
 				</button>
 			</div>

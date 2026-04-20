@@ -19,6 +19,13 @@ import {
 	lucideSearch,
 	lucideSettings,
 	lucideUser,
+	lucideHome,
+	lucideFileEdit,
+	lucideBarChart3,
+	lucideBot,
+	lucideUserCheck,
+	lucideWorkflow,
+	lucidePuzzle,
 } from '@ng-icons/lucide';
 import { RouterLink } from '@angular/router';
 
@@ -57,6 +64,13 @@ interface MenuItem {
 			lucidePanelLeft,
 			lucideCalendar,
 			lucideSearch,
+			lucideHome,
+			lucideFileEdit,
+			lucideBarChart3,
+			lucideBot,
+			lucideUserCheck,
+			lucideWorkflow,
+			lucidePuzzle,
 		}),
 	],
 })
@@ -64,17 +78,17 @@ export class Sidebar {
 	readonly sidebarCollapsed = signal(false);
 
 	mainMenuItems: MenuItem[] = [
-		{ icon: 'lucideHouse', label: 'Home', link: '/' },
-		{ icon: 'lucideInbox', label: 'Editor' },
-		{ icon: 'lucideInbox', label: 'Analytics' },
-		{ icon: 'lucideInbox', label: 'Settings', link: 'settings' },
+		{ icon: 'lucideHome', label: 'Home', link: '/' },
+		{ icon: 'lucideFileEdit', label: 'Editor', link: 'editor' },
+		{ icon: 'lucideBarChart3', label: 'Analytics', link: 'analytics' },
+		{ icon: 'lucideSettings', label: 'Settings', link: 'settings' },
 	];
 
 	workspaceMenuItems: MenuItem[] = [
-		{ icon: 'lucideCalendar', label: 'Agent' },
-		{ icon: 'lucideSearch', label: 'Assistant' },
-		{ icon: 'lucideSearch', label: 'Workflows' },
-		{ icon: 'lucideSearch', label: 'MCP' },
+		{ icon: 'lucideBot', label: 'Agent' },
+		{ icon: 'lucideUserCheck', label: 'Assistant' },
+		{ icon: 'lucideWorkflow', label: 'Workflows' },
+		{ icon: 'lucidePuzzle', label: 'MCP' },
 	];
 
 	toggleSidebar() {
