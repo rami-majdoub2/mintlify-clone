@@ -6,10 +6,6 @@ export const ROUTES: Route[] = [
 		path: '',
 		component: HomePage,
 	},
-	{
-		path: '**',
-		redirectTo: '',
-	},
 ];
 
 export default ROUTES;

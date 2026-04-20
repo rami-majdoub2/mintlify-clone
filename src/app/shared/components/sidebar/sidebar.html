@@ -64,6 +64,7 @@
 						[class]="sidebarCollapsed() ? 'justify-center' : 'justify-start'"
 						[zTooltip]="sidebarCollapsed() ? item.label : ''"
 						zPosition="right"
+						[routerLink]="item.link || null"
 					>
 						<ng-icon [name]="item.icon" [class]="sidebarCollapsed() ? '' : 'mr-2'" />
 						@if (!sidebarCollapsed()) {

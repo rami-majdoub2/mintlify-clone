@@ -20,10 +20,12 @@ import {
 	lucideSettings,
 	lucideUser,
 } from '@ng-icons/lucide';
+import { RouterLink } from '@angular/router';
 
 interface MenuItem {
 	icon: IconName;
 	label: string;
+	link?: string;
 	submenu?: { label: string }[];
 }
 
@@ -38,6 +40,7 @@ interface MenuItem {
 		ZardDividerComponent,
 		ZardAvatarComponent,
 		NgIcon,
+		RouterLink,
 	],
 	templateUrl: './sidebar.html',
 	styleUrl: './sidebar.css',
@@ -61,10 +64,10 @@ export class Sidebar {
 	readonly sidebarCollapsed = signal(false);
 
 	mainMenuItems: MenuItem[] = [
-		{ icon: 'lucideHouse', label: 'Home' },
+		{ icon: 'lucideHouse', label: 'Home', link: '/' },
 		{ icon: 'lucideInbox', label: 'Editor' },
 		{ icon: 'lucideInbox', label: 'Analytics' },
-		{ icon: 'lucideInbox', label: 'Settings' },
+		{ icon: 'lucideInbox', label: 'Settings', link: 'settings' },
 	];
 
 	workspaceMenuItems: MenuItem[] = [
