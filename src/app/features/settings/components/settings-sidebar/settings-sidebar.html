@@ -11,15 +11,11 @@
 					[attr.aria-current]="isSelected(item.label) ? 'page' : null"
 					z-button
 					type="button"
-					zType="ghost"
+					[zType]="isSelected(item.label) ? 'default' : 'ghost'"
 					class="justify-start"
 				>
-					<div>
-						<ng-icon [name]="item.icon" />
-					</div>
-					<div>
-						<span>{{ item.label }}</span>
-					</div>
+					<ng-icon [name]="item.icon" />
+					<span>{{ item.label }}</span>
 				</button>
 			}
 		</z-sidebar-group>

@@ -26,6 +26,7 @@ import {
 	SidebarGroupLabelComponent,
 } from '@/ui/shared/components/layout/sidebar.component';
 import { ZardButtonComponent } from '@/ui/shared/components/button';
+import { ContentComponent } from '@/ui/shared/components/layout';
 
 interface SettingsNavItem {
 	label: string;
@@ -48,6 +49,7 @@ interface SettingsNavGroup {
 		SidebarGroupComponent,
 		SidebarGroupLabelComponent,
 		ZardButtonComponent,
+		ContentComponent,
 	],
 	templateUrl: './settings-sidebar.html',
 	styleUrl: './settings-sidebar.css',

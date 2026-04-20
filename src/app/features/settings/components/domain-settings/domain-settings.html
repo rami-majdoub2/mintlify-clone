@@ -1,0 +1,32 @@
+<div class="flex flex-col gap-4">
+	<div class="flex flex-col">
+		<span class="font-medium"> Set up your custom domain </span>
+		<span class="text-muted-foreground">
+			This domain will be assigned to your Production Deployment
+		</span>
+	</div>
+	<div class="flex flex-col">
+		<div class="font-medium flex flex-row justify-between">
+			<span> Enter your domain URL </span>
+			<div class="flex justify-center items-center gap-2">
+				Host at
+				<z-badge zType="secondary">/docs</z-badge>
+				<z-switch zSize="sm"></z-switch>
+			</div>
+		</div>
+		<span class="text-muted-foreground">
+			You can host your domain as a subdomain or a subpath
+		</span>
+	</div>
+
+	<div class="flex gap-2">
+		<z-input-group zAddonBefore="https://" class="mb-4">
+			<input z-input placeholder="docs.yourdomain.com" />
+		</z-input-group>
+
+		<button type="button" z-button>
+			<ng-icon name="lucidePlus" />
+			Add domain
+		</button>
+	</div>
+</div>
