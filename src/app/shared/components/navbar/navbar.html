@@ -1,0 +1,70 @@
+<z-header>
+	<div class="flex w-full items-center justify-between">
+		<div class="flex items-center text-lg font-semibold">
+			<!-- <img ngSrc="images/zard.svg" class="dark:invert" alt="Logo" width="24" height="24" /> -->
+			<span class="ml-2">Mintlify</span>
+		</div>
+		<div class="flex items-center gap-2">
+			<button type="button" z-button zType="outline" (click)="openCommand.emit()">
+				<ng-icon name="lucideSearch" />
+				Search
+			</button>
+			<button type="button" z-button zType="outline">
+				<ng-icon name="lucideInbox" />
+			</button>
+			<button type="button" z-button zType="outline">
+				<ng-icon name="lucideMessageCircle" />
+			</button>
+
+			<z-avatar
+				z-menu
+				[zMenuTriggerFor]="userMenu"
+				zPlacement="bottomCenter"
+				zSrc="https://zardui.com/images/avatar/imgs/avatar_image.jpg"
+				zAlt="Zard UI"
+				zSize="sm"
+			/>
+		</div>
+
+		<ng-template #userMenu>
+			<div z-menu-content class="w-48">
+				<div class="text-sm mx-2">
+					<span> John Doe </span>
+					<br />
+					<span class="text-xs"> john.doe@gmail.com </span>
+				</div>
+				<z-divider zSpacing="sm" />
+				<button type="button" z-menu-item>
+					<ng-icon name="lucideUser" class="mr-2" />
+					Your profile
+				</button>
+				<button type="button" z-menu-item>
+					<ng-icon name="lucideSettings" class="mr-2" />
+					Invite members
+				</button>
+				<button type="button" z-menu-item>
+					<ng-icon name="lucideUser" class="mr-2" />
+					Billing
+				</button>
+				<z-divider zSpacing="sm" />
+				<button type="button" z-menu-item>
+					<ng-icon name="lucideSettings" class="mr-2" />
+					Theme
+				</button>
+				<z-divider zSpacing="sm" />
+				<button type="button" z-menu-item>
+					<ng-icon name="lucideUser" class="mr-2" />
+					Documentation
+				</button>
+				<button type="button" z-menu-item>
+					<ng-icon name="lucideSettings" class="mr-2" />
+					Contact support
+				</button>
+				<button type="button" z-menu-item>
+					<ng-icon name="lucideSettings" class="mr-2" />
+					Log out
+				</button>
+			</div>
+		</ng-template>
+	</div>
+</z-header>

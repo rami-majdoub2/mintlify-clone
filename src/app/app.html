@@ -1,2 +1,9 @@
-<app-sidebar />
-<router-outlet />
+<div class="min-h-dvh flex overflow-hidden rounded-md border">
+	<app-sidebar />
+	<z-layout class="flex-1">
+		<app-navbar (openCommand)="openCommand()" />
+		<z-content class="min-h-50">
+			<router-outlet />
+		</z-content>
+	</z-layout>
+</div>

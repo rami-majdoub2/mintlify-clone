@@ -1,4 +1,12 @@
+import { ZardAvatarComponent } from '@/ui/shared/components/avatar';
+import { ZardBreadcrumbImports } from '@/ui/shared/components/breadcrumb/breadcrumb.imports';
+import { ZardButtonComponent } from '@/ui/shared/components/button';
+import { ZardDividerComponent } from '@/ui/shared/components/divider';
+import { LayoutImports } from '@/ui/shared/components/layout/layout.imports';
+import { ZardMenuImports } from '@/ui/shared/components/menu/menu.imports';
+import { ZardTooltipImports } from '@/ui/shared/components/tooltip';
 import { Component, signal } from '@angular/core';
+import { NgIcon, provideIcons, type IconName } from '@ng-icons/core';
 import {
 	lucideCalendar,
 	lucideChevronRight,
@@ -12,15 +20,6 @@ import {
 	lucideSettings,
 	lucideUser,
 } from '@ng-icons/lucide';
-import { NgIcon, provideIcons, type IconName } from '@ng-icons/core';
-import { ZardAvatarComponent } from '@/ui/shared/components/avatar';
-import { ZardBreadcrumbImports } from '@/ui/shared/components/breadcrumb/breadcrumb.imports';
-import { ZardButtonComponent } from '@/ui/shared/components/button';
-import { ZardDividerComponent } from '@/ui/shared/components/divider';
-import { LayoutImports } from '@/ui/shared/components/layout/layout.imports';
-import { ZardMenuImports } from '@/ui/shared/components/menu/menu.imports';
-import { ZardSkeletonComponent } from '@/ui/shared/components/skeleton';
-import { ZardTooltipImports } from '@/ui/shared/components/tooltip';
 
 interface MenuItem {
 	icon: IconName;
@@ -35,7 +34,6 @@ interface MenuItem {
 		ZardButtonComponent,
 		ZardBreadcrumbImports,
 		ZardMenuImports,
-		ZardSkeletonComponent,
 		ZardTooltipImports,
 		ZardDividerComponent,
 		ZardAvatarComponent,
