@@ -1,0 +1,110 @@
+<div class="flex flex-col gap-4">
+	<div class="flex flex-col">
+		<span class="font-medium"> Setup authentication </span>
+		<span class="text-muted-foreground"> Manage how users authenticate with your docs. </span>
+	</div>
+
+	<a
+		href="https://www.mintlify.com/docs/deploy/authentication-setup"
+		target="_blank"
+		z-button
+		zType="outline"
+		class="w-fit"
+	>
+		<ng-icon name="lucideBookOpen" />
+		Learn more
+		<ng-icon name="lucideArrowUpRight" />
+	</a>
+
+	<z-card>
+		<div class="flex flex-col">
+			<div class="flex flex-row justify-between">
+				<div>
+					<span class="font-medium"> Enable Authentication </span>
+					<z-badge
+						zType="secondary"
+						class="bg-orange-500 text-orange-200 dark:bg-orange-800"
+					>
+						Configuration needed
+					</z-badge>
+				</div>
+				<z-switch zSize="sm" [zChecked]="false" />
+			</div>
+			<span class="text-muted-foreground">
+				Require users to authenticate before accessing your documentation
+			</span>
+		</div>
+	</z-card>
+
+	<z-divider class="my-0" />
+
+	<z-card>
+		<div class="flex flex-col gap-4">
+			<div class="flex flex-col">
+				<div class="flex flex-row justify-between">
+					<span class="font-medium"> Password Protection </span>
+					<ng-icon name="lucideChevronUp" />
+				</div>
+				<span class="text-muted-foreground">
+					Simple password-based access control for your documentation
+				</span>
+			</div>
+
+			<div class="flex space-x-4">
+				<z-input-group [zAddonBefore]="before" [zAddonAfter]="after">
+					<input z-input type="password" placeholder="Enter password" />
+				</z-input-group>
+				<ng-template #before>
+					<ng-icon name="lucideLock" />
+				</ng-template>
+				<ng-template #after>
+					<button type="button" z-button zType="ghost">
+						<ng-icon name="lucideEye" />
+					</button>
+				</ng-template>
+
+				<button type="button" z-button zType="outline">
+					<ng-icon name="lucideCopy" />
+				</button>
+				<button type="button" z-button zType="destructive">
+					<ng-icon name="lucideTrash2" />
+				</button>
+			</div>
+
+			<button type="button" z-button zType="ghost" class="w-fit">
+				+ Add another password
+			</button>
+			<button type="button" z-button class="w-fit" [zDisabled]="true">Save changes</button>
+		</div>
+	</z-card>
+
+	<z-card>
+		<div class="flex flex-col gap-4">
+			<div class="flex flex-col">
+				<div class="flex flex-row justify-between">
+					<div>
+						<span class="font-medium"> Custom Authentication </span>
+						<z-badge
+							zType="secondary"
+							class="bg-orange-500 text-orange-200 dark:bg-orange-800"
+						>
+							<ng-icon name="lucideLock" />
+							Enterprise only
+						</z-badge>
+					</div>
+					<a
+						href="https://dashboard.mintlify.com/contact-sales"
+						target="_blank"
+						z-button
+						zType="outline"
+					>
+						Contact sales
+					</a>
+				</div>
+				<span class="text-muted-foreground">
+					Enable advanced auth with JWT, OAuth 2.0, or Mintlify SSO integration
+				</span>
+			</div>
+		</div>
+	</z-card>
+</div>
