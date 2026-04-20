@@ -62,17 +62,16 @@ export class Sidebar {
 
 	mainMenuItems: MenuItem[] = [
 		{ icon: 'lucideHouse', label: 'Home' },
-		{ icon: 'lucideInbox', label: 'Inbox' },
+		{ icon: 'lucideInbox', label: 'Editor' },
+		{ icon: 'lucideInbox', label: 'Analytics' },
+		{ icon: 'lucideInbox', label: 'Settings' },
 	];
 
 	workspaceMenuItems: MenuItem[] = [
-		{
-			icon: 'lucideFolder',
-			label: 'Projects',
-			submenu: [{ label: 'Design System' }, { label: 'Mobile App' }, { label: 'Website' }],
-		},
-		{ icon: 'lucideCalendar', label: 'Calendar' },
-		{ icon: 'lucideSearch', label: 'Search' },
+		{ icon: 'lucideCalendar', label: 'Agent' },
+		{ icon: 'lucideSearch', label: 'Assistant' },
+		{ icon: 'lucideSearch', label: 'Workflows' },
+		{ icon: 'lucideSearch', label: 'MCP' },
 	];
 
 	toggleSidebar() {
