@@ -141,11 +141,14 @@
 					zType="ghost"
 					[class]="sidebarCollapsed() ? 'justify-center' : 'justify-start'"
 					(click)="toggleSidebar()"
+					[zTooltip]="sidebarCollapsed() ? 'Expand' : null"
+					zPosition="right"
 				>
-					<ng-icon name="lucideUser" [class]="sidebarCollapsed() ? '' : 'mr-2'" />
-
-					@if (!sidebarCollapsed()) {
-						<span>Expand</span>
+					@if (sidebarCollapsed()) {
+						<ng-icon name="lucideChevronRight" />
+					} @else {
+						<ng-icon name="lucideChevronLeft" class="mr-2" />
+						<span>Collapse</span>
 					}
 				</button>
 			</z-sidebar-group>

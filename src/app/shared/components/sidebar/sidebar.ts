@@ -6,28 +6,23 @@ import { LayoutImports } from '@/ui/shared/components/layout/layout.imports';
 import { ZardMenuImports } from '@/ui/shared/components/menu/menu.imports';
 import { ZardTooltipImports } from '@/ui/shared/components/tooltip';
 import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons, type IconName } from '@ng-icons/core';
 import {
-	lucideCalendar,
-	lucideChevronRight,
-	lucideChevronsUpDown,
-	lucideFolder,
-	lucideHouse,
-	lucideInbox,
-	lucideLogOut,
-	lucidePanelLeft,
-	lucideSearch,
-	lucideSettings,
-	lucideUser,
-	lucideHome,
-	lucideFileEdit,
 	lucideBarChart3,
 	lucideBot,
+	lucideChevronLeft,
+	lucideChevronRight,
+	lucideChevronsUpDown,
+	lucideFileEdit,
+	lucideHome,
+	lucideLogOut,
+	lucidePuzzle,
+	lucideSettings,
+	lucideUser,
 	lucideUserCheck,
 	lucideWorkflow,
-	lucidePuzzle,
 } from '@ng-icons/lucide';
-import { RouterLink } from '@angular/router';
 
 interface MenuItem {
 	icon: IconName;
@@ -53,17 +48,12 @@ interface MenuItem {
 	styleUrl: './sidebar.css',
 	viewProviders: [
 		provideIcons({
-			lucideHouse,
-			lucideInbox,
-			lucideFolder,
 			lucideChevronRight,
+			lucideChevronLeft,
 			lucideChevronsUpDown,
 			lucideUser,
 			lucideSettings,
 			lucideLogOut,
-			lucidePanelLeft,
-			lucideCalendar,
-			lucideSearch,
 			lucideHome,
 			lucideFileEdit,
 			lucideBarChart3,
