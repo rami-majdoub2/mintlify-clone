@@ -1,23 +1,25 @@
-<z-sidebar zCollapsible="false" zWidth="240">
-	@for (group of navGroups; track group.label) {
-		<z-sidebar-group>
-			<z-sidebar-group-label>{{ group.label }}</z-sidebar-group-label>
-			@for (item of group.items; track item.label) {
-				<button
-					[routerLink]="item.link"
-					routerLinkActive="active"
-					(click)="onSelect(item.label)"
-					[class.selected]="isSelected(item.label)"
-					[attr.aria-current]="isSelected(item.label) ? 'page' : null"
-					z-button
-					type="button"
-					[zType]="isSelected(item.label) ? 'default' : 'ghost'"
-					class="justify-start"
-				>
-					<ng-icon [name]="item.icon" />
-					<span>{{ item.label }}</span>
-				</button>
-			}
-		</z-sidebar-group>
-	}
+<z-sidebar [zCollapsible]="false" zWidth="240" class="p-0!">
+	<div class="p-4">
+		@for (group of navGroups; track group.label) {
+			<z-sidebar-group>
+				<z-sidebar-group-label>{{ group.label }}</z-sidebar-group-label>
+				@for (item of group.items; track item.label) {
+					<button
+						[routerLink]="item.link"
+						routerLinkActive="active"
+						(click)="onSelect(item.label)"
+						[class.selected]="isSelected(item.label)"
+						[attr.aria-current]="isSelected(item.label) ? 'page' : null"
+						z-button
+						type="button"
+						[zType]="isSelected(item.label) ? 'default' : 'ghost'"
+						class="justify-start"
+					>
+						<ng-icon [name]="item.icon" />
+						<span>{{ item.label }}</span>
+					</button>
+				}
+			</z-sidebar-group>
+		}
+	</div>
 </z-sidebar>
