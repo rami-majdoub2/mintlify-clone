@@ -1,0 +1,112 @@
+<div class="space-y-6 p-6">
+	<!-- Header Section: Primary Tabs + Date Filter -->
+	<div class="flex flex-row gap-4 items-center justify-between">
+		<!-- Primary Tabs: Humans | Agents -->
+		<z-segmented
+			[zOptions]="[
+				{ value: 'humans', label: 'Humans' },
+				{ value: 'agents', label: 'Agents' },
+			]"
+			[zDefaultValue]="'humans'"
+			(zChange)="setPrimaryTab($event)"
+		/>
+
+		<!-- Date Selector + Filter Button -->
+		<div class="flex items-center gap-2">
+			<button
+				z-button
+				zType="outline"
+				class="justify-start min-w-50"
+				zPopover
+				#popoverDirective="zPopover"
+				[zContent]="calendarTemplate"
+				zTrigger="click"
+			>
+				<ng-icon name="lucideCalendar" />
+				@if (selectedDateRange().length === 2) {
+					{{ formatDateRange(selectedDateRange()) }}
+				} @else {
+					Select date range
+				}
+			</button>
+
+			<ng-template #calendarTemplate>
+				<z-popover class="w-auto p-0">
+					<z-calendar
+						[zMode]="'range'"
+						[value]="selectedDateRange()"
+						(dateChange)="setDateFilter($event)"
+					/>
+				</z-popover>
+			</ng-template>
+		</div>
+	</div>
+
+	<!-- Metric Cards Row -->
+	<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+		@for (metric of metrics(); track metric.label) {
+			<z-card [zTitle]="metric.label" class="py-4! px-0!">
+				<div class="flex items-center justify-between">
+					<div class="space-y-1">
+						<p class="text-2xl font-semibold">{{ metric.value }}</p>
+						@if (metric.change !== undefined) {
+							<div class="flex items-center gap-1 text-sm">
+								<span
+									[class.text-green-600]="metric.trend === 'up'"
+									[class.text-red-600]="metric.trend === 'down'"
+									[class.text-muted-foreground]="metric.trend === 'neutral'"
+								>
+									{{ metric.change > 0 ? '+' : '' }}{{ metric.change }}%
+								</span>
+								<span class="text-muted-foreground">vs previous </span>
+							</div>
+						}
+					</div>
+				</div>
+			</z-card>
+		}
+	</div>
+
+	<!-- Tables Row -->
+	<div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+		<!-- Top Pages Table -->
+		<z-card>
+			<table z-table class="w-full">
+				<thead z-table-header>
+					<tr z-table-row>
+						<th z-table-head>Top pages</th>
+						<th z-table-head>Views</th>
+					</tr>
+				</thead>
+				<tbody z-table-body>
+					@for (row of topPages(); track row.page) {
+						<tr z-table-row>
+							<td z-table-cell>{{ row.page }}</td>
+							<td z-table-cell>{{ row.views }}</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</z-card>
+
+		<!-- Referrals Table -->
+		<z-card>
+			<table z-table class="w-full">
+				<thead z-table-header>
+					<tr z-table-row>
+						<th z-table-head>Referrals</th>
+						<th z-table-head>Views</th>
+					</tr>
+				</thead>
+				<tbody z-table-body>
+					@for (row of referrals(); track row.source) {
+						<tr z-table-row>
+							<td z-table-cell>{{ row.source }}</td>
+							<td z-table-cell>{{ row.views }}</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</z-card>
+	</div>
+</div>

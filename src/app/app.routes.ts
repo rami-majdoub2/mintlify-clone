@@ -6,6 +6,10 @@ export const routes: Routes = [
 		loadChildren: () => import('./features/home/feature.routes'),
 	},
 	{
+		path: 'analytics',
+		loadChildren: () => import('./features/analytics/feature.routes'),
+	},
+	{
 		path: 'settings',
 		loadChildren: () => import('./features/settings/feature.routes'),
 	},
