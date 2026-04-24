@@ -1,0 +1,35 @@
+name: Build and Deploy Angular
+
+on:
+    push:
+        branches:
+            - main # Set this to your default branch
+
+jobs:
+    build-and-deploy:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '20' # Use the version compatible with your Angular app
+
+            - name: Install Dependencies
+              run: yarn install --frozen-lockfile
+
+            - name: Build Angular App
+              # Replace <repository-name> with your actual GitHub repository name
+              run: npx ng build --configuration production --base-href /mintlify-clone/
+
+            - name: Deploy to GitHub Pages
+              uses: peaceiris/actions-gh-pages@v4
+              with:
+                  github_token: ${{ secrets.GITHUB_TOKEN }}
+                  # Ensure this path matches your version of Angular (check your angular.json)
+                  publish_dir: ./dist/mintlify-clone/browser
