@@ -1,32 +1,31 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { provideIcons, NgIcon } from '@ng-icons/core';
-import {
-	lucideUser,
-	lucideBuilding2,
-	lucideCreditCard,
-	lucideBell,
-	lucideMonitor,
-	lucideKeyboard,
-	lucideCode,
-	lucideGlobe,
-	lucideShield,
-	lucidePackagePlus,
-	lucideSettings,
-	lucideGitBranch,
-	lucideGithub,
-	lucideKey,
-	lucideUsers,
-	lucideDownload,
-	lucideAlertTriangle,
-} from '@ng-icons/lucide';
+import { ZardButtonComponent } from '@/ui/shared/components/button';
 import {
 	SidebarComponent,
 	SidebarGroupComponent,
 	SidebarGroupLabelComponent,
 } from '@/ui/shared/components/layout/sidebar.component';
-import { ZardButtonComponent } from '@/ui/shared/components/button';
-import { ContentComponent } from '@/ui/shared/components/layout';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import {
+	lucideAlertTriangle,
+	lucideBell,
+	lucideBuilding2,
+	lucideCode,
+	lucideCreditCard,
+	lucideDownload,
+	lucideGitBranch,
+	lucideGithub,
+	lucideGlobe,
+	lucideKey,
+	lucideKeyboard,
+	lucideMonitor,
+	lucidePackagePlus,
+	lucideSettings,
+	lucideShield,
+	lucideUser,
+	lucideUsers,
+} from '@ng-icons/lucide';
 
 interface SettingsNavItem {
 	label: string;
@@ -49,7 +48,6 @@ interface SettingsNavGroup {
 		SidebarGroupComponent,
 		SidebarGroupLabelComponent,
 		ZardButtonComponent,
-		ContentComponent,
 	],
 	templateUrl: './settings-sidebar.html',
 	styleUrl: './settings-sidebar.css',

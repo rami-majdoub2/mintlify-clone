@@ -60,7 +60,11 @@
 					<button
 						type="button"
 						z-button
-						zType="ghost"
+						[zType]="rla.isActive ? 'secondary' : 'ghost'"
+						routerLinkActive="active"
+						[routerLinkActiveOptions]="item.link === '/' ? { exact: true } : {}"
+						#rla="routerLinkActive"
+						[class.selected]="rla.isActive"
 						[class]="sidebarCollapsed() ? 'justify-center' : 'justify-start'"
 						[zTooltip]="sidebarCollapsed() ? item.label : ''"
 						zPosition="right"

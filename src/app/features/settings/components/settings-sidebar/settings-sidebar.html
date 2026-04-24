@@ -7,12 +7,12 @@
 					<button
 						[routerLink]="item.link"
 						routerLinkActive="active"
-						(click)="onSelect(item.label)"
-						[class.selected]="isSelected(item.label)"
-						[attr.aria-current]="isSelected(item.label) ? 'page' : null"
+						#rla="routerLinkActive"
+						[class.selected]="rla.isActive"
+						[attr.aria-current]="rla.isActive ? 'page' : null"
 						z-button
 						type="button"
-						[zType]="isSelected(item.label) ? 'default' : 'ghost'"
+						[zType]="rla.isActive ? 'secondary' : 'ghost'"
 						class="justify-start"
 					>
 						<ng-icon [name]="item.icon" />

@@ -6,7 +6,7 @@ import { LayoutImports } from '@/ui/shared/components/layout/layout.imports';
 import { ZardMenuImports } from '@/ui/shared/components/menu/menu.imports';
 import { ZardTooltipImports } from '@/ui/shared/components/tooltip';
 import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NgIcon, provideIcons, type IconName } from '@ng-icons/core';
 import {
 	lucideBarChart3,
@@ -43,6 +43,7 @@ interface MenuItem {
 		ZardAvatarComponent,
 		NgIcon,
 		RouterLink,
+		RouterLinkActive,
 	],
 	templateUrl: './sidebar.html',
 	styleUrl: './sidebar.css',
