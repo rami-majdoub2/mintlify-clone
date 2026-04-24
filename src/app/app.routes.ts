@@ -10,6 +10,10 @@ export const routes: Routes = [
 		loadChildren: () => import('./features/analytics/feature.routes'),
 	},
 	{
+		path: 'editor',
+		loadChildren: () => import('./features/editor/feature.routes'),
+	},
+	{
 		path: 'settings',
 		loadChildren: () => import('./features/settings/feature.routes'),
 	},
