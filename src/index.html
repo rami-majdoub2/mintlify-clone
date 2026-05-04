@@ -25,7 +25,12 @@
 			})();
 		</script>
 	</head>
-	<body>
+	<body class="preload">
 		<app-root></app-root>
 	</body>
+	<script>
+		window.addEventListener('load', () => {
+			document.body.classList.remove('preload');
+		});
+	</script>
 </html>
